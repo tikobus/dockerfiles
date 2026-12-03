@@ -12,6 +12,10 @@ on:
         required: true
         default: '8.0.7'
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build-mongo:
     runs-on: ubuntu-latest

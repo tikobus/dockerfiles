@@ -12,6 +12,10 @@ on:
         required: true
         default: '2.11.4'
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build-caddy:
     runs-on: ubuntu-latest

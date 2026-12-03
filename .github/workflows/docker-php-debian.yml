@@ -12,6 +12,10 @@ on:
         required: true
         default: '8.6.0'
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build-php:
     runs-on: ubuntu-latest

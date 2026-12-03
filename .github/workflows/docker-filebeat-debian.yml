@@ -12,6 +12,10 @@ on:
         required: true
         default: '8.17.4'
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build-filebeat:
     runs-on: ubuntu-latest

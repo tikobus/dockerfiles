@@ -12,6 +12,10 @@ on:
         required: true
         default: '1.30.5'
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build-nginx:
     runs-on: ubuntu-latest

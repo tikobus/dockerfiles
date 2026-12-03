@@ -12,6 +12,10 @@ on:
         required: true
         default: '7.4.6'
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build-redis:
     runs-on: ubuntu-latest

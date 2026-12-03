@@ -12,6 +12,10 @@ on:
         required: true
         default: '2.3.2'
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build-seatunnel:
     runs-on: ubuntu-latest

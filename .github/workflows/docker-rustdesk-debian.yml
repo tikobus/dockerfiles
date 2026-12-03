@@ -12,6 +12,10 @@ on:
         required: true
         default: '1.1.15'
 
+permissions:
+  contents: read
+  packages: write
+
 jobs:
   build-rustdesk:
     runs-on: ubuntu-latest
