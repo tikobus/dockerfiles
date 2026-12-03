@@ -7,8 +7,8 @@ ENV NJS_VERSION=1.0.1
 ENV ACME_VERSION=0.4.1
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        ca-certificates curl tar gcc g++ make perl \
-        libpcre2-dev libssl-dev zlib1g-dev libxml2-dev libxslt1-dev \
+        ca-certificates curl tar gcc g++ make perl rustc cargo \
+        libpcre2-dev libssl-dev zlib1g-dev libxml2-dev libxslt1-dev build-essential git pkg-config zlib1g-dev libssl-dev libclang-dev \
     && rm -rf /var/lib/apt/lists/*
 RUN curl -O -L https://github.com/nginx/njs/archive/refs/tags/${NJS_VERSION}.tar.gz && tar zxf ${NJS_VERSION}.tar.gz
 RUN curl -O -L https://github.com/nginx/nginx-acme/releases/download/v${ACME_VERSION}/nginx-acme-${ACME_VERSION}.tar.gz && tar zxf nginx-acme-${ACME_VERSION}.tar.gz
