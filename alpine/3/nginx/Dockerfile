@@ -1,6 +1,6 @@
 FROM alpine:3 AS build
 WORKDIR /
-ENV NGINX_VERSION 1.30.1
+ENV NGINX_VERSION 1.30.8
 RUN apk add --no-cache alpine-sdk build-base pcre-dev openssl-dev zlib-dev
 
 RUN wget https://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz \
