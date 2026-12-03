@@ -1,10 +1,10 @@
 ARG BASE_DEBIAN_VERSION=13-slim
-ARG NGINX_VERSION=1.30.5
+ARG NGINX_VERSION=1.30.8
 
 FROM ghcr.io/tikobus/debian:${BASE_DEBIAN_VERSION} AS build
 ARG NGINX_VERSION
-ENV NJS_VERSION=1.0.1
-ENV ACME_VERSION=0.4.1
+ENV NJS_VERSION=1.0.2
+ENV ACME_VERSION=0.4.2
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
         ca-certificates curl tar gcc g++ make perl rustc cargo \
