@@ -1,0 +1,33 @@
+name: Docker Filebeat Debian Amd64
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_debian_version:
+        description: 'Debian 基础镜像版本(留空则读取仓库变量 BASE_DEBIAN_VERSION,默认 13-slim)'
+        required: false
+        default: ''
+      version:
+        description: '版本号'
+        required: true
+        default: '8.17.4'
+
+jobs:
+  build-filebeat:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v3
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v2.0.0
+        with:
+         registry: ghcr.io
+         username: ${{ github.actor }}
+         password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build the Filebeat Docker image
+        run: docker build . --file debian/13/filebeat/Dockerfile --build-arg BASE_DEBIAN_VERSION=${{ inputs.base_debian_version || vars.BASE_DEBIAN_VERSION || '13-slim' }} --build-arg FILEBEAT_VERSION=${{ inputs.version }} --tag ghcr.io/${{ github.actor }}/filebeat:${{ inputs.version }}-debian
+
+      - name: Push the Filebeat Docker image
+        run: docker push ghcr.io/${{ github.actor }}/filebeat:${{ inputs.version }}-debian

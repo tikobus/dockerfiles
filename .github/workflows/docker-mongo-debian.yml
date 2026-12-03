@@ -1,0 +1,33 @@
+name: Docker Mongo Debian Amd64
+
+on:
+  workflow_dispatch:
+    inputs:
+      base_debian_version:
+        description: 'Debian 基础镜像版本(留空则读取仓库变量 BASE_DEBIAN_VERSION,默认 13-slim)'
+        required: false
+        default: ''
+      version:
+        description: '版本号'
+        required: true
+        default: '8.0.7'
+
+jobs:
+  build-mongo:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v3
+
+      - name: Log in to the Container registry
+        uses: docker/login-action@v2.0.0
+        with:
+         registry: ghcr.io
+         username: ${{ github.actor }}
+         password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build the Mongo Docker image
+        run: docker build . --file debian/13/mongo/Dockerfile --build-arg BASE_DEBIAN_VERSION=${{ inputs.base_debian_version || vars.BASE_DEBIAN_VERSION || '13-slim' }} --build-arg MONGO_VERSION=${{ inputs.version }} --tag ghcr.io/${{ github.actor }}/mongo:${{ inputs.version }}-debian
+
+      - name: Push the Mongo Docker image
+        run: docker push ghcr.io/${{ github.actor }}/mongo:${{ inputs.version }}-debian

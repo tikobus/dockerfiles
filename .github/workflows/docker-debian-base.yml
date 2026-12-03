@@ -1,0 +1,26 @@
+name: Docker Debian Base Amd64
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Debian 基础镜像版本(留空则读取仓库变量 BASE_DEBIAN_VERSION,默认 13-slim)'
+        required: false
+        default: ''
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repo
+        uses: actions/checkout@v3
+      - name: Log in to the Container registry
+        uses: docker/login-action@v2.0.0
+        with:
+         registry: ghcr.io
+         username: ${{ github.actor }}
+         password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Build the Docker Debian Base Amd64 image
+        run: |
+          BASE_DEBIAN_VERSION="${{ inputs.version || vars.BASE_DEBIAN_VERSION || '13-slim' }}"
+          docker build . --file debian/13/base/Dockerfile --build-arg BASE_DEBIAN_VERSION=${BASE_DEBIAN_VERSION} --tag ghcr.io/tikobus/debian:${BASE_DEBIAN_VERSION}
+          docker push ghcr.io/tikobus/debian:${BASE_DEBIAN_VERSION}

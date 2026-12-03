@@ -1,0 +1,4 @@
+# 默认站点
+:80 {
+    respond "Hello from Caddy on Debian 13" 200
+}

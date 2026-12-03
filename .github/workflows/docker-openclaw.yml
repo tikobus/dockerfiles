@@ -23,7 +23,7 @@ jobs:
          password: ${{ secrets.GITHUB_TOKEN }}
         
       - name: Build the OpenClaw Docker image Amd64
-        run: docker build --file debian/13/OpenClaw/Dockerfile --tag ghcr.io/${{ github.actor }}/openclaw:${{ inputs.version }}-debian .
+        run: docker build . --file debian/13/OpenClaw/Dockerfile --build-arg OPENCLAW_VERSION=${{ inputs.version }} --tag ghcr.io/${{ github.actor }}/openclaw:${{ inputs.version }}-debian
 
       - name: Push the OpenClaw Docker image Amd64
         run: docker push ghcr.io/${{ github.actor }}/openclaw:${{ inputs.version }}-debian
