@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: '版本号'
+        description: 'PHP 版本号(完整版本，如 7.4.X)'
         required: true
-        default: '7.4'
+        default: '7.4.33'
 
 jobs:
   build-php74:
@@ -23,4 +23,4 @@ jobs:
          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build the PHP 7.4 Docker image
-        run: docker build . --file rocky/8/php/7.4/Dockerfile --tag ghcr.io/tikobus/php:${{ inputs.version }}-rocky8 && docker push ghcr.io/tikobus/php:${{ inputs.version }}-rocky8
+        run: docker build . --file rocky/8/php/7.4/Dockerfile --build-arg PHP_VERSION=${{ inputs.version }} --tag ghcr.io/tikobus/php:${{ inputs.version }}-rocky8 && docker push ghcr.io/tikobus/php:${{ inputs.version }}-rocky8

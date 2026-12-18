@@ -1,7 +1,8 @@
 ARG BASE_ROCKY_VERSION=9-minimal
+ARG PHP_VERSION=8.2.36
 
 FROM ghcr.io/tikobus/rockylinux:${BASE_ROCKY_VERSION} AS build
-ENV PHP_VERSION=8.2.36
+ARG PHP_VERSION
 RUN microdnf --enablerepo=devel install -y autoconf automake curl-devel freetype-devel gcc gcc-c++ libicu-devel libjpeg-devel libpng-devel librdkafka-devel libtool libwebp-devel libxml2-devel libzip-devel make oniguruma-devel openssl-devel pkgconf-pkg-config readline-devel sqlite-devel tar unzip zlib-devel 
 RUN microdnf install -y epel-release
 RUN microdnf --enablerepo=epel install -y libsodium-devel

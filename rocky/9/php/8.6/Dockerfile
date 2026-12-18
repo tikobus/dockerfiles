@@ -1,7 +1,8 @@
 ARG BASE_ROCKY_VERSION=9-minimal
+ARG PHP_VERSION=8.6.0
 
 FROM ghcr.io/tikobus/rockylinux:${BASE_ROCKY_VERSION} AS build
-ENV PHP_VERSION=8.6.0
+ARG PHP_VERSION
 ENV INSTALL_PATH=/usr/local/php/8.6
 RUN microdnf install -y epel-release
 RUN microdnf --enablerepo=devel install -y autoconf automake curl-devel freetype-devel gcc gcc-c++ gmp-devel libevent-devel libicu-devel libjpeg-devel libpng-devel libpq-devel librdkafka-devel libtool libwebp-devel libxml2-devel libxslt-devel libzip-devel make oniguruma-devel openssl-devel pkgconf-pkg-config readline-devel sqlite-devel tar unzip zlib-devel

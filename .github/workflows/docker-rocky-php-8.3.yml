@@ -8,9 +8,9 @@ on:
         required: false
         default: ''
       version:
-        description: '版本号'
+        description: 'PHP 版本号(完整版本，如 8.3.X)'
         required: true
-        default: '8.3'
+        default: '8.3.37'
 
 jobs:
   build-php:
@@ -27,4 +27,4 @@ jobs:
          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build the PHP 8 Docker image
-        run: docker build . --file rocky/9/php/8.3/Dockerfile --build-arg BASE_ROCKY_VERSION=${{ inputs.base_rocky_version || vars.BASE_ROCKY_VERSION || '9-minimal' }} --tag ghcr.io/tikobus/php:${{ inputs.version }}-rocky && docker push ghcr.io/tikobus/php:${{ inputs.version }}-rocky
+        run: docker build . --file rocky/9/php/8.3/Dockerfile --build-arg BASE_ROCKY_VERSION=${{ inputs.base_rocky_version || vars.BASE_ROCKY_VERSION || '9-minimal' }} --build-arg PHP_VERSION=${{ inputs.version }} --tag ghcr.io/tikobus/php:${{ inputs.version }}-rocky && docker push ghcr.io/tikobus/php:${{ inputs.version }}-rocky

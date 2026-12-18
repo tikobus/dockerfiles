@@ -1,5 +1,7 @@
+ARG PHP_VERSION=7.4.33
+
 FROM rockylinux/rockylinux:8.10-minimal AS build
-ENV PHP_VERSION 7.4.33
+ARG PHP_VERSION
 
 RUN microdnf install -y epel-release
 RUN microdnf install -y autoconf automake curl-devel freetype-devel gcc gcc-c++ libicu-devel libjpeg-turbo-devel libpng-devel libxml2-devel libzip-devel make openssl-devel readline-devel sqlite-devel tar zlib-devel
